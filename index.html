@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Meeting clock</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="clock.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content" tabindex="-1">
+      <section class="stage" aria-label="Clock">
+        <p class="stage__left"><span class="stage__label">Left</span> <output id="left" class="stage__time">25:00</output></p>
+        <p class="stage__who" id="who" role="status" aria-live="polite">Not started</p>
+        <p class="stage__turn" id="turn"></p>
+        <div class="controls">
+          <button type="button" id="start">Start</button>
+          <button type="button" id="next" disabled>Next</button>
+          <button type="button" id="shuffle">Reshuffle</button>
+          <button type="button" id="reset">Reset</button>
+          <label class="controls__field">Minutes <input id="minutes" type="number" min="0.01" step="any" value="25"></label>
+          <label class="controls__field">Wrap-up <input id="wrap" type="number" min="0" step="any" value="3"></label>
+        </div>
+        <p class="hint">Space or N for next</p>
+      </section>
+
+      <ol class="order" id="order" aria-label="Speaking order"></ol>
+
+      <details class="setup" open>
+        <summary>Who is here</summary>
+        <div id="attendance" class="attendance"></div>
+        <label class="setup__label" for="roster">Roster, one group per line: Group: Name, Name</label>
+        <textarea id="roster" rows="6" spellcheck="false" autocomplete="off"></textarea>
+        <p class="hint">Saved in this browser only.</p>
+      </details>
+    </main>
+  </body>
+</html>
