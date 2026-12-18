@@ -1,0 +1,58 @@
+// Install with `hk install --mise` to ensure local tools are available
+// Skip with `HK=0` or `git ... --no-verify`
+//
+// `amends`/`import` must come first and cannot interpolate a pkl `local`, so the
+// hk version is a repeated literal. Patch every copy and the mise pin together.
+
+amends "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Builtins.pkl"
+
+min_hk_version = "2.17.0"
+
+exclude = List("**/node_modules/**", "mise.lock", "pnpm-lock.yaml")
+
+local linters = new Mapping<String, Step> {
+    ["actionlint"] = Builtins.actionlint
+    ["biome"] {
+        glob = List("**/*.css", "**/*.js")
+        check = "pnpm biome check {{files}}"
+        fix = "pnpm biome check --write {{files}}"
+    }
+    ["byte-order-marker"] = Builtins.byte_order_marker
+    ["check-added-large-files"] = Builtins.check_added_large_files
+    ["check-executables-have-shebangs"] = Builtins.check_executables_have_shebangs
+    ["check-merge-conflict"] = Builtins.check_merge_conflict
+    ["check-symlinks"] = Builtins.check_symlinks
+    ["destroyed-symlinks"] = Builtins.destroyed_symlinks
+    ["detect-private-key"] = Builtins.detect_private_key
+    // dprint owns every format it has a plugin for (see dprint.json); Biome's formatter is off
+    ["dprint"] {
+        check = "pnpm exec dprint check --allow-no-files {{files}}"
+        fix = "pnpm exec dprint fmt --allow-no-files {{files}}"
+    }
+    ["forbid-submodules"] = Builtins.forbid_submodules
+    ["mixed-line-ending"] = Builtins.mixed_line_ending
+    ["newlines"] = Builtins.newlines
+    ["trailing-whitespace"] = Builtins.trailing_whitespace
+    ["typos"] = Builtins.typos
+}
+
+hooks = new {
+    ["pre-commit"] {
+        fix = true
+        stash = "patch-file"
+        steps = linters
+    }
+    ["pre-push"] {
+        steps = linters
+    }
+
+    // "fix" and "check" back the `hk fix` and `hk check` commands
+    ["fix"] {
+        fix = true
+        steps = linters
+    }
+    ["check"] {
+        steps = linters
+    }
+}

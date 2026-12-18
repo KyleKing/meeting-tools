@@ -1,0 +1,29 @@
+{
+  "name": "meeting-tools",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Meeting clock with equal speaking turns",
+  "homepage": "https://github.com/KyleKing/meeting-tools#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KyleKing/meeting-tools.git"
+  },
+  "license": "MIT",
+  "author": "Kyle King",
+  "type": "module",
+  "scripts": {
+    "check": "biome check .",
+    "fmt": "dprint fmt",
+    "fmt:check": "dprint check",
+    "serve": "python3 -m http.server 8000",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@playwright/test": "^1.60.0",
+    "dprint": "^0.65.0"
+  },
+  "engines": {
+    "node": ">=26"
+  }
+}
