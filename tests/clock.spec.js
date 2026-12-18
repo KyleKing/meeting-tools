@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test"
 
 test("runs a short meeting and keeps the roster across reload", async ({ page }) => {
-  await page.clock.install()
+  await page.clock.install({ time: 0 })
   await page.goto("/")
+  await page.clock.pauseAt(1000)
 
   await page.getByLabel("Roster, one group per line").fill("Eng: Ana, Ben\nFDE: Cy")
   await page.getByLabel("Minutes").fill("1")
