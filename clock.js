@@ -151,6 +151,10 @@ const render = () => {
   tick()
 }
 
+const setSetupOpen = (open) => {
+  $(".setup").open = open
+}
+
 const go = (idx) => {
   state.run = { ...state.run, idx, turn: Date.now() }
   save()
@@ -161,6 +165,7 @@ const next = () => {
   if (!started()) {
     if (!state.run.order.length) return
     state.run.start = Date.now()
+    setSetupOpen(false)
     go(0)
   } else if (state.run.idx < state.run.order.length) {
     go(state.run.idx + 1)
@@ -202,6 +207,7 @@ bindClick("#shuffle", () => {
 })
 bindClick("#reset", () => {
   state.run = { ...IDLE_RUN }
+  setSetupOpen(true)
   syncOrder()
   save()
   render()
@@ -216,5 +222,6 @@ document.addEventListener("keydown", (event) => {
 })
 
 syncOrder()
+setSetupOpen(!started())
 render()
 setInterval(tick, 250)
